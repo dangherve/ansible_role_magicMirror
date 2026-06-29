@@ -5,44 +5,35 @@
     dest: "{{ magicMirror_directory }}"
     force: yes
 #    version:  v2.28.0
+  register: git_result
   notify:
     - restart magicMirror
 
-- name: Clone module repo
-  git:
-    repo: "{{ item.url }}"
-    dest: "{{ magicMirror_directory }}/modules/{{ item.name }}"
-    force: yes
-    version: "{{ item.version | default(\"HEAD\") }}"
-  ignore_errors: true
-  when: item.url is defined
-  with_items: "{{ magicMirror.moduleList }}"
-  notify:
-    - restart magicMirror
+- name: reexecute install if update
+  shell: "cd {{ magicMirror_directory }} && npm run install-mm"
+  when: git_result.changed
 
-- name: install module
-  shell: "cd {{ magicMirror_directory }}/modules/{{ item.name }}&& {{ item.command }} && touch {{ magicMirror_directory }}/modules/{{ item.name }}.config"
-  args:
-    creates:  "{{ magicMirror_directory }}/modules/{{ item.name }}.config"
-  when: item.command is defined
-  with_items: "{{ magicMirror.moduleList }}"
 
-- name: install module if root need
-  shell: "cd {{ magicMirror_directory }}/modules/{{ item.name }} && {{ item.commandRoot }} && touch {{ magicMirror_directory }}/modules/{{ item.name }}.config"
+- name: module tasks
+  include_tasks: modules.yml
   args:
-    creates:  "{{ magicMirror_directory }}/modules/{{ item.name }}.config"
-  become: yes
-  become_user: root
-  when: item.commandRoot is defined
-  with_items: "{{ magicMirror.moduleList }}"
+    apply:
+      become: yes
+      become_user: "{{ magicMirrorUser }}"
+  with_items: "{{ magicMirror.moduleList  }}"
 
 - name: create config file {{ magicMirror.name }}
   template:
     src: templates/config.js.j2
     dest: "{{ magicMirror_directory }}/config/config_{{ magicMirror.name }}.js"
     mode: 0644
+  register: config
   notify:
     - restart magicMirror
+
+- name: reexecute install if update
+  shell: "prettier --write {{ magicMirror_directory }}/config/config_{{ magicMirror.name }}.js"
+  when: config.changed is true
 
 - name: css file
   copy:

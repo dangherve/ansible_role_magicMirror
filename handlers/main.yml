@@ -3,7 +3,7 @@
 - name: restart magicMirror
   command: "pm2 restart {{ magicMirror.name }}"
   become: yes
-  become_user: "{{ magicMirror.user }}"
+  become_user: "{{ magicMirrorUser }}"
   with_items: "{{ list }}"
   loop_control:
     loop_var: magicMirror

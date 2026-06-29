@@ -1,0 +1,31 @@
+- name: Clone module repo
+  git:
+    repo: "{{ item.url }}"
+    dest: "{{ magicMirror_directory }}/modules/{{ item.name }}"
+    force: yes
+    version: "{{ item.version | default(\"HEAD\") }}"
+  ignore_errors: true
+  register: git_result
+  when: item.url is defined
+  notify:
+    - restart magicMirror
+
+
+- name: Create venv and install package
+  pip:
+    name: "{{ item.requirePackages }}"
+    virtualenv: "{{ magicMirror_directory }}/modules/{{ item.name }}/"
+    virtualenv_command: python3 -m venv
+  when: item.requirePackages is defined and git_result.changed is true
+
+
+- name: install module
+  shell: "cd {{ magicMirror_directory }}/modules/{{ item.name }} && {{ item.command }} && touch {{ magicMirror_directory }}/modules/{{ item.name }}.config"
+  when: item.command is defined and  git_result.changed is true
+
+- name: install module if root need
+  shell: "cd {{ magicMirror_directory }}/modules/{{ item.name }} && {{ item.commandRoot }} && touch {{ magicMirror_directory }}/modules/{{ item.name }}.config"
+  become: yes
+  become_user: root
+  when: item.commandRoot is defined and  git_result.changed is true
+
