@@ -13,7 +13,7 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
       position: {{ position }}
       classes: {{ itemModule.provider }}_{{ item.codeClasses }}
       config:
-        text: {{ item.city }} {{ itemModule.provider }}
+        text: {{ item.label }} {{ itemModule.provider }}
 
 {% if itemModule.name != "MTO1" %}
     - name: {{ itemModule.name }}
@@ -47,15 +47,15 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
         updateInterval: 600000 #10 min
 {% endif %}
 {% if itemModule.name == "MTO1" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         api_key: {{ itemModule.apikey }}
         doNotConvert: false
         interval: 300000
 {% endif %}
 {% if itemModule.name == "MMM-OneCallWeather" %}
-        latitude: {{ item.lat }}
-        longitude: {{ item.lon }}
+        latitude: {{ item.latitude }}
+        longitude: {{ item.longitude }}
         apikey: {{ itemModule.apikey }}
         iconset: 4a # or 9a(svg)
         iconsetFormat: png
@@ -93,8 +93,8 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
 {% endif %}
 
 {% if itemModule.provider == "openweathermap" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         locationID: {{ item.locationID }}
         location: {{ item.location }}
         apiVersion: '2.5'
@@ -102,15 +102,15 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
         apiKey: {{ itemModule.apikey }}
 {% endif %}
 {% if itemModule.provider == "pirateweather" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         apiBase: https://api.pirateweather.net
         weatherEndpoint: /forecast
         apiKey: {{ itemModule.apikey }}
 {% endif %}
 {% if itemModule.provider == "weatherbit" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         apiBase: https://api.weatherbit.io/v2.0
         weatherEndpoint: /current
         apiKey: {{ itemModule.apikey }}
@@ -121,18 +121,18 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
         location: {{ item.cityEnvCanada }}
 {% endif %}
 {% if itemModule.provider == "openmeteo" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         apiBase: https://api.open-meteo.com/v1
         showUVIndex: true
 {% endif %}
 {% if itemModule.provider == "SMHI" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
 {% endif %}
 {% if itemModule.provider == "yr" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
 {% endif %}
 
 
@@ -159,15 +159,15 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
         updateInterval: 600000 #10 min
 {% endif %}
 {% if itemModule.name == "MTO1" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         api_key: {{ itemModule.apikey }}
         interval: 300000
 {% endif %}
 
 {% if itemModule.provider == "openweathermap" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         locationID: {{ item.locationID }}
         location: {{ item.location }}
         apiVersion: '2.5'
@@ -175,15 +175,15 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
         apiKey: {{ itemModule.apikey }}
 {% endif %}
 {% if itemModule.provider == "pirateweather" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         apiBase: https://api.pirateweather.net
         weatherEndpoint: /forecast
         apiKey: {{ itemModule.apikey }}
 {% endif %}
 {% if itemModule.provider == "weatherbit" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         apiBase: https://api.weatherbit.io/v2.0
         weatherEndpoint: /forecast/daily
         apiKey: {{ itemModule.apikey }}
@@ -194,18 +194,18 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
         location: {{ item.cityEnvCanada }}
 {% endif %}
 {% if itemModule.provider == "openmeteo" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         apiBase: https://api.open-meteo.com/v1
         showUVIndex: true
 {% endif %}
 {% if itemModule.provider == "SMHI" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
 {% endif %}
 {% if itemModule.provider == "yr" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
 {% endif %}
 
 {% if itemModule.provider == "openweathermap" %}#DO NOT WORK{% endif %}
@@ -213,7 +213,7 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
 
 {% if itemModule.name == "weather" %}
     - name: weather
-      header: Prévision horaire {{ item.city }}
+      header: Prévision horaire {{ item.label }}
       position: {{ position }}
       classes: {{ itemModule.provider }}_{{ item.codeClasses }}
       config:
@@ -224,8 +224,8 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
         updateInterval: 600000 #10 min
 
 {% if itemModule.provider == "openweathermap" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         locationID: {{ item.locationID }}
         location: {{ item.location }}
         apiVersion: '3.0'
@@ -233,15 +233,15 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
         apiKey: {{ itemModule.apikey }}
 {% endif %}
 {% if itemModule.provider == "pirateweather" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         apiBase: https://api.pirateweather.net
         weatherEndpoint: /forecast
         apiKey: {{ itemModule.apikey }}
 {% endif %}
 {% if itemModule.provider == "weatherbit" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         apiBase: https://api.weatherbit.io/v2.0
         weatherEndpoint: /current
         apiKey: {{ itemModule.apikey }}
@@ -252,18 +252,18 @@ wheaterModuleList{{ i }}: {% if moduleList is not defined or moduleList|length =
         location: {{ item.cityEnvCanada }}
 {% endif %}
 {% if itemModule.provider == "openmeteo" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
         apiBase: https://api.open-meteo.com/v1
         showUVIndex: true
 {% endif %}
 {% if itemModule.provider == "SMHI" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
 {% endif %}
 {% if itemModule.provider == "yr" %}
-        lat: {{ item.lat }}
-        lon: {{ item.lon }}
+        lat: {{ item.latitude }}
+        lon: {{ item.longitude }}
 {% endif %}
 {% endif %}
 {% endif %}

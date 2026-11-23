@@ -3,4 +3,4 @@ magicMirror_packages:
   - nodejs
   - git
   - vim
-
+  - fonts-noto-color-emoji
